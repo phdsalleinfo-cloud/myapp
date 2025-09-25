@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Accueil - Centre de copie{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h1>Bienvenue</h1>
+    <p>Choisissez une interface :</p>
+    <ul>
+      <li><a href="{{ url_for('admin.dashboard') }}">Interface Administrateur</a></li>
+      <li><a href="{{ url_for('teacher.submit') }}">Interface Enseignant</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

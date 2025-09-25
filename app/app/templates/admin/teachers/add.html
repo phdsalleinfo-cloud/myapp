@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Ajouter enseignant{% endblock %}
+{% block content %}
+<h2>Ajouter un enseignant</h2>
+<form method="post">
+  <div class="mb-3"><label class="form-label">Nom</label><input class="form-control" name="nom" required></div>
+  <div class="mb-3"><label class="form-label">Prénom</label><input class="form-control" name="prenom" required></div>
+  <div class="mb-3"><label class="form-label">Email</label><input class="form-control" name="email" type="email" required></div>
+  <div class="mb-3"><label class="form-label">Département</label><input class="form-control" name="departement"></div>
+  <button class="btn btn-primary" type="submit">Enregistrer</button>
+</form>
+{% endblock %}

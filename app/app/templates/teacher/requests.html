@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Mes demandes{% endblock %}
+{% block content %}
+<h2>Mes demandes d'impression</h2>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Document</th><th>Copies</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+  {% for j in jobs %}
+    <tr>
+      <td>{{ j.id }}</td>
+      <td>{{ j.document.nom }}</td>
+      <td>{{ j.nb_copies }}</td>
+      <td>{{ j.statut }}</td>
+      <td>{{ j.date_demande.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    {% set pages = (total // 10) + (1 if total % 10 else 0) %}
+    {% for p in range(1, pages+1) %}
+      <li class="page-item {% if p==page %}active{% endif %}"><a class="page-link" href="?page={{ p }}">{{ p }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endblock %}
+{% block scripts %}
+<script>
+  const socket = io();
+  socket.on('job_status_update', (data) => {
+    location.reload();
+  });
+</script>
+{% endblock %}

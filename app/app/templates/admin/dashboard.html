@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h2>Tableau de bord</h2>
+<p>Total impressions: <strong>{{ total_impressions }}</strong></p>
+<div class="mb-3">
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.impressions_list') }}">Voir demandes d'impression</a>
+  <a class="btn btn-outline-success" href="{{ url_for('admin.export_excel') }}">Exporter Excel</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.export_pdf') }}">Exporter PDF</a>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <h5>Par type de document</h5>
+    <canvas id="chartType"></canvas>
+  </div>
+  <div class="col-md-6">
+    <h5>Par enseignant</h5>
+    <canvas id="chartTeacher"></canvas>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  const byTypeLabels = {{ by_type|map(attribute=0)|list|tojson }};
+  const byTypeData = {{ by_type|map(attribute=1)|list|tojson }};
+  new Chart(document.getElementById('chartType'), {
+    type: 'pie',
+    data: { labels: byTypeLabels, datasets: [{ data: byTypeData }] },
+  });
+
+  const byTeacherLabels = {{ by_teacher|map(lambda i: i[1] + ' ' + i[0])|list|tojson }};
+  const byTeacherData = {{ by_teacher|map(attribute=2)|list|tojson }};
+  new Chart(document.getElementById('chartTeacher'), {
+    type: 'bar',
+    data: { labels: byTeacherLabels, datasets: [{ label: 'Impressions', data: byTeacherData }] },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+</script>
+{% endblock %}

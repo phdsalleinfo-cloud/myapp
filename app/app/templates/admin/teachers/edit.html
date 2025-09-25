@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Modifier enseignant{% endblock %}
+{% block content %}
+<h2>Modifier un enseignant</h2>
+<form method="post">
+  <div class="mb-3"><label class="form-label">Nom</label><input class="form-control" name="nom" value="{{ user.nom }}" required></div>
+  <div class="mb-3"><label class="form-label">Prénom</label><input class="form-control" name="prenom" value="{{ user.prenom }}" required></div>
+  <div class="mb-3"><label class="form-label">Email</label><input class="form-control" name="email" type="email" value="{{ user.email }}" required></div>
+  <div class="mb-3"><label class="form-label">Statut</label>
+    <select class="form-select" name="statut">
+      <option value="active" {% if user.statut=='active' %}selected{% endif %}>Actif</option>
+      <option value="inactive" {% if user.statut=='inactive' %}selected{% endif %}>Inactif</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Enregistrer</button>
+</form>
+{% endblock %}

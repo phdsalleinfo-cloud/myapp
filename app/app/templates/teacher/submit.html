@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Soumettre une impression{% endblock %}
+{% block content %}
+<h2>Soumission d'impression</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Type de document</label>
+    <select class="form-select" name="type_id" required>
+      {% for t in types %}
+        <option value="{{ t.id }}">{{ t.nom }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Fichier</label>
+    <input class="form-control" type="file" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nombre de copies</label>
+    <input class="form-control" type="number" name="nb_copies" min="1" value="1" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Options</label>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="color" value="bw" checked>
+      <label class="form-check-label">Noir/Blanc</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="color" value="color">
+      <label class="form-check-label">Couleur</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="duplex" value="simplex" checked>
+      <label class="form-check-label">Recto</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="duplex" value="duplex">
+      <label class="form-check-label">Recto/Verso</label>
+    </div>
+  </div>
+  <button class="btn btn-primary" type="submit">Soumettre</button>
+</form>
+{% endblock %}
